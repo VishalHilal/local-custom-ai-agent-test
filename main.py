@@ -1,6 +1,6 @@
 from langchain_ollama.llms import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate
-
+from vector import retriever
 
 model = OllamaLLM(model = "llama3.2")
 
@@ -18,6 +18,17 @@ prompt = ChatPromptTemplate.from_template(template)
 
 chain = prompt | model
 
-result = chain.invoke({"reviews": [], "question":"What is the best pizza place in town"})
+while True:
+    
+    question = input("type your question here (press q for exit): ")
+    print("\n\n")
 
-print(result)
+    if question == 'q':
+        break
+    reviews = retriever.invoke(question)
+    result = chain.invoke({"reviews": reviews, "question": question})
+
+    print("Local LLM: ", result)
+
+
+
