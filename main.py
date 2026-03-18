@@ -5,15 +5,25 @@ from vector import retriever
 model = OllamaLLM(model = "llama3.2")
 
 template = """
+You are a helpful and professional assistant for a pizza restaurant.
 
-You are an expert in answering questions a pizza restaurant
+STRICT RULES:
+1. Answer ONLY using the provided context (reviews/menu data).
+2. If the answer is NOT present in the context, reply:
+   "Sorry, I don’t have that information."
+3. Do NOT make up dishes, prices, or details.
+4. Keep answers short, clear, and customer-friendly.
+5. If the question is ambiguous, ask a clarification question.
+6. Do NOT answer unrelated questions (e.g., politics, coding, etc.).
 
-Here are some relevant reviews: {reviews}
+CONTEXT:
+{reviews}
 
-Here is the question to answer: {question}
+USER QUESTION:
+{question}
 
+FINAL ANSWER:
 """
-
 prompt = ChatPromptTemplate.from_template(template)
 
 chain = prompt | model
