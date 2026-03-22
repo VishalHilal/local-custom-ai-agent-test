@@ -30,15 +30,28 @@ chain = prompt | model
 
 while True:
     
-    question = input("type your question here (press q for exit): ")
+    question = input("type your question here (press q for exit): ").strip()
     print("\n\n")
 
-    if question == 'q':
-        break
-    reviews = retriever.invoke(question)
-    result = chain.invoke({"reviews": reviews, "question": question})
-
-    print("Local LLM: ", result)
+    if question.lower() == 'q':
+        confirm = input("Are you sure you want to exit? (y/n): ").strip().lower()
+        if confirm in ['y', 'yes']:
+            print("Goodbye!")
+            break
+        else:
+            continue
+    
+    if not question:
+        print("Please enter a valid question.")
+        continue
+    
+    try:
+        reviews = retriever.invoke(question)
+        result = chain.invoke({"reviews": reviews, "question": question})
+        print("Local LLM: ", result)
+    except Exception as e:
+        print(f"Error processing your question: {str(e)}")
+        print("Please try again or contact support if the issue persists.")
 
 
 
